@@ -235,8 +235,8 @@ export const branches: Branch[] = [
     instagramHandle: "turkuazrestaurantuk",
     bookingPartners: [
       {
-        label: "The Fork",
-        url: "https://www.thefork.co.uk/restaurant/turkuaz-restaurant-crawley-r866805",
+        label: "Dojo",
+        url: "https://web.dojo.app/create_booking/vendor/cu5v0xXOlRpxvg5rAt1FQv2OaGMVRgadWKgc2MNaqbk_restaurant",
       },
     ],
   },
