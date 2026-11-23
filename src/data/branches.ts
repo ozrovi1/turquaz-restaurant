@@ -247,7 +247,7 @@ export const branches: Branch[] = [
     address: "Unit L2, The Swan Centre, Eastleigh SO50 5SF",
     phone: "023 8051 8857",
     email: "eastleigh@turquazuk.uk",
-    hours: "Mon–Fri 12:00–22:00, Sat–Sun 12:00–23:00",
+    hours: "Mon–Sat 12:00–23:00, Sun 12:00–22:00",
     menuUrl: "/menus/eastleigh.pdf",
     takeawayMenuUrl: "/menus/eastleigh-takeaway.pdf",
     dessertMenuUrl: "/menus/desserts.pdf",

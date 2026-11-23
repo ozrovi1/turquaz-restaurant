@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import type { BranchMenu, Category, MenuItem, MenuSection } from "@/data/menus/types";
+import { isLunchPaused } from "@/data/seasonal/lunchPause";
 import { ALLERGEN_LABELS, CATEGORY_LABELS } from "@/data/menus/types";
 import { OrnamentalFrame } from "@/components/OrnamentalFrame";
 
@@ -82,18 +83,29 @@ function SectionBlock({ section, currency }: { section: MenuSection; currency: s
 }
 
 export function MenuRenderer({ menu }: MenuRendererProps) {
+  // The page is built ahead of time, so the lunch pause is checked in the
+  // visitor's browser after hydration rather than at build time.
+  const [lunchPaused, setLunchPaused] = useState(false);
+  useEffect(() => {
+    setLunchPaused(isLunchPaused());
+  }, []);
+  const sections = useMemo(
+    () => (lunchPaused ? menu.sections.filter((s) => s.category !== "lunch-set") : menu.sections),
+    [lunchPaused, menu.sections],
+  );
+
   // Ordered list of unique categories present in this menu
   const categoriesInOrder = useMemo(() => {
     const seen = new Set<Category>();
     const list: Category[] = [];
-    for (const s of menu.sections) {
+    for (const s of sections) {
       if (!seen.has(s.category)) {
         seen.add(s.category);
         list.push(s.category);
       }
     }
     return list;
-  }, [menu.sections]);
+  }, [sections]);
 
   const searchParams = useSearchParams();
   const requestedCategory = searchParams?.get("category") as Category | null;
@@ -117,7 +129,12 @@ export function MenuRenderer({ menu }: MenuRendererProps) {
     }
   }, [requestedCategory, categoriesInOrder]);
 
-  const activeSections = menu.sections.filter((s) => s.category === activeCategory);
+  // A paused category that was open falls back to the first one left.
+  useEffect(() => {
+    if (!categoriesInOrder.includes(activeCategory)) setActiveCategory(categoriesInOrder[0]);
+  }, [categoriesInOrder, activeCategory]);
+
+  const activeSections = sections.filter((s) => s.category === activeCategory);
 
   return (
     <div ref={rootRef} className="w-full scroll-mt-20">
