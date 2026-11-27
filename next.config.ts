@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/reservations", destination: "/reservation", permanent: true },
       { source: "/reservations/", destination: "/reservation", permanent: true },
+      // Crawley High Street closed (Google: permanently closed, Nov 2026); send old links to Leisure Park
+      { source: "/locations/crawley", destination: "/locations/crawley-leisure-park", permanent: true },
+      { source: "/menu/crawley", destination: "/menu/crawley-leisure-park", permanent: true },
     ];
   },
   images: {

@@ -79,7 +79,7 @@ export const branches: Branch[] = [
     address: "10 Westgate, Aldershot, Hampshire GU11 1WG",
     phone: "01252 364141",
     hours: "Mon–Thu 12:00–23:00, Fri–Sat 12:00–00:00, Sun 12:00–22:00",
-    imageUrl: "/photos/aldershot-exterior.png",
+    imageUrl: "/photos/aldershot-exterior.jpg",
     menuUrl: "/menus/aldershot.pdf",
     takeawayMenuUrl: "/menus/aldershot-takeaway.pdf",
     wineListUrl: "/menus/aldershot-wine-list.pdf",
@@ -110,7 +110,7 @@ export const branches: Branch[] = [
       mains: "/photos/aldershot-mains.jpg",
       desserts: "/photos/aldershot-desserts.png",
     },
-    /* Aldershot-only external booking; Feltham & Crawley unchanged */
+    /* Aldershot-only external booking; Feltham unchanged */
     bookingPartners: [
       {
         label: "The Fork",
@@ -127,7 +127,7 @@ export const branches: Branch[] = [
     address: "Unit F, Browells Lane, Leisure West, Feltham TW13 7LX",
     phone: "020 3196 5330",
     hours: "Mon–Sun 12:00–23:00",
-    imageUrl: "/photos/feltham-exterior.png",
+    imageUrl: "/photos/feltham-exterior.jpg",
     menuUrl: "/menus/feltham.pdf",
     wineListUrl: "/menus/aldershot-wine-list.pdf",
     cocktailsUrl: "/menus/aldershot-cocktails.pdf",
@@ -136,6 +136,11 @@ export const branches: Branch[] = [
     googleMapsCid: "10213188478562306223",
     deliverooUrl: "https://deliveroo.co.uk/menu/london/feltham/turkuaz-restaurant-feltham-browells-lane",
     justEatUrl: "https://www.just-eat.co.uk/restaurants-turkuaz-restaurant-feltham-feltham/menu",
+    menuImages: {
+      appetizers: "/photos/feltham-appetizers.jpg",
+      mains: "/photos/feltham-mains.jpg",
+      desserts: "/photos/feltham-desserts.jpg",
+    },
     instagramHandle: "turkuazrestaurantuk",
     instagramPostUrls: [
       "https://www.instagram.com/p/DUApAjBjGN2/",
@@ -160,38 +165,6 @@ export const branches: Branch[] = [
     ],
   },
   {
-    slug: "crawley",
-    name: "Crawley",
-    area: "West Sussex",
-    address: "45-47A High Street, Crawley RH10 1BQ",
-    phone: "07474 030076",
-    hours: "Mon–Fri 12:00–22:00, Sat–Sun 12:00–23:00",
-    imageUrl: "/photos/crawley-exterior.png",
-    menuUrl: "/menus/crawley.pdf",
-    drinksMenuUrl: "/menus/crawley-wine-drinks.pdf",
-    dessertMenuUrl: "/menus/desserts.pdf",
-    mapCoords: [51.1144949, -0.1900434],
-    googleMapsCid: "13192845108554472432",
-    deliverooUrl: "https://deliveroo.co.uk/menu/crawley/crawley/turkuaz-crawley",
-    justEatUrl: "https://www.just-eat.co.uk/restaurants-turkuaz-restaurant-crawley-crawley/menu",
-    instagramHandle: "turkuazrestaurantuk",
-    instagramPostUrls: [
-      "https://www.instagram.com/p/DUApAjBjGN2/",
-      "https://www.instagram.com/p/DTclzoSjENz/",
-      "https://www.instagram.com/p/DTQCgaiDBJu/",
-      "https://www.instagram.com/p/DSH1VQrDP5s/",
-    ],
-    instagramThumbnails: [
-      "/photos/instagram/post1.jpg",
-      "/photos/instagram/post2.jpg",
-      "/photos/instagram/post3.jpg",
-      "/photos/instagram/post4.jpg",
-    ],
-    instagramPostsCount: 355,
-    instagramFollowersCount: 15000,
-    instagramFollowingCount: 141,
-  },
-  {
     slug: "staines",
     name: "Staines",
     area: "Surrey",
@@ -207,7 +180,7 @@ export const branches: Branch[] = [
     googleMapsCid: "12825934673181739732",
     instagramHandle: "turkuazrestaurantuk",
     menuImages: {
-      appetizers: "/photos/aldershot-appetizers.jpg",
+      appetizers: "/photos/staines-appetizers.jpg",
       mains: "/photos/aldershot-mains.jpg",
       desserts: "/photos/aldershot-desserts.png",
     },
@@ -233,6 +206,10 @@ export const branches: Branch[] = [
     mapCoords: [51.1200349, -0.1891324],
     googleMapsCid: "13431300579789532360",
     instagramHandle: "turkuazrestaurantuk",
+    menuImages: {
+      appetizers: "/photos/crawley-leisure-park-appetizers.jpg",
+      mains: "/photos/crawley-leisure-park-mains.jpg",
+    },
     bookingPartners: [
       {
         label: "Dojo",
