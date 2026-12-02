@@ -225,6 +225,7 @@ export const branches: Branch[] = [
     phone: "023 8051 8857",
     email: "eastleigh@turkuazuk.uk",
     hours: "Mon–Sat 12:00–23:00, Sun 12:00–22:00",
+    imageUrl: "/photos/eastleigh-exterior.jpg",
     menuUrl: "/menus/eastleigh.pdf",
     takeawayMenuUrl: "/menus/eastleigh-takeaway.pdf",
     dessertMenuUrl: "/menus/desserts.pdf",
@@ -232,6 +233,11 @@ export const branches: Branch[] = [
     googleMapsCid: "1518309047971144593",
     deliverooUrl: "https://deliveroo.co.uk/menu/southampton/eastleigh-central/turkuaz-eastleigh",
     instagramHandle: "turkuazrestaurantuk",
+    menuImages: {
+      appetizers: "/photos/eastleigh-appetizers.jpg",
+      mains: "/photos/eastleigh-mains.jpg",
+      desserts: "/photos/eastleigh-desserts.jpg",
+    },
     bookingPartners: [
       {
         label: "Dojo",
