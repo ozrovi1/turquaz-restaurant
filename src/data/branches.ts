@@ -259,6 +259,12 @@ export const branches: Branch[] = [
     /** BA14 8TQ postcode centroid (St Stephen's Place leisure park); no Google Maps profile yet */
     mapCoords: [51.317978, -2.206818],
     instagramHandle: "turkuazrestaurantuk",
+    bookingPartners: [
+      {
+        label: "Dojo",
+        url: "https://web.dojo.app/create_booking/vendor/XVC88YoI-mGbN_yOckBph-QFwG_TRKdPrZb_1YrKpqE_restaurant",
+      },
+    ],
   },
 ];
 
