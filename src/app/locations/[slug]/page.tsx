@@ -9,6 +9,7 @@ import { menuCategories } from "@/data/menu";
 import { hasMenu } from "@/data/menus";
 import { SectionReveal } from "@/components/SectionReveal";
 import { TestimonialsCarousel } from "@/components/TestimonialsCarousel";
+import { getTestimonialsFor } from "@/data/testimonials";
 import { InstagramFeed } from "@/components/InstagramFeed";
 import { BranchMapClient } from "@/components/BranchMapClient";
 import { OrnamentalFrame } from "@/components/OrnamentalFrame";
@@ -54,11 +55,7 @@ export default async function BranchPage({ params }: { params: Promise<{ slug: s
     { title: "Outdoor Catering", desc: "Bring our exceptional cuisine to your chosen venue with our professional outdoor catering service, ensuring your event is memorable wherever you celebrate." },
   ];
 
-  const testimonials = [
-    { quote: "A delightful feast for all the senses! The food was sensational, and the ambiance added charm to the evening. Each course impressed us. A dining experience worth repeating again.", author: "Ian Botham", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" },
-    { quote: "Exceptional service and flavours that transport you. The attention to detail in every dish shows the passion behind the kitchen. We will definitely be back.", author: "Sarah Mitchell", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" },
-    { quote: "From the warm welcome to the last bite, everything was perfect. The atmosphere is elegant yet relaxed. Highly recommend for any occasion.", author: "James Chen", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100" },
-  ];
+  const testimonials = getTestimonialsFor(branch.slug);
 
   return (
     <div className="bg-[#081408] text-[#faf8f5] antialiased">

@@ -1,13 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState, useCallback } from "react";
-
-export interface Testimonial {
-  quote: string;
-  author: string;
-  avatar: string;
-}
+import type { Testimonial } from "@/data/testimonials";
 
 interface TestimonialsCarouselProps {
   testimonials: Testimonial[];
@@ -70,17 +64,24 @@ export function TestimonialsCarousel({ testimonials }: TestimonialsCarouselProps
               <h2 className="text-2xl sm:text-3xl font-medium text-center lg:text-left mb-6">
                 Happy Testimonials
               </h2>
-              <p className="text-[#faf8f5]/80 text-center lg:text-left leading-relaxed mb-8">
-                {t.quote}
+              <p className="text-[#d4a017] text-sm tracking-[0.2em] text-center lg:text-left mb-3" aria-label="5 out of 5 stars">
+                ★★★★★
               </p>
-              <div className="flex justify-center lg:justify-start gap-4">
-                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#d4a017]/30">
-                  <Image src={t.avatar} alt="" width={48} height={48} className="w-full h-full object-cover" />
+              <blockquote className="text-[#faf8f5]/80 text-center lg:text-left leading-relaxed mb-8">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <div className="flex items-center justify-center lg:justify-start gap-4">
+                <div
+                  aria-hidden="true"
+                  className="w-12 h-12 rounded-full border-2 border-[#d4a017]/30 bg-[#081408] flex items-center justify-center text-[#d4a017] text-lg font-medium"
+                >
+                  {t.author.charAt(0)}
+                </div>
+                <div className="text-left">
+                  <p className="text-[#d4a017] text-[11px] tracking-[0.2em] uppercase">{t.author}</p>
+                  <p className="text-[#faf8f5]/50 text-[11px] mt-1">Google review · Turquaz {t.branchName}</p>
                 </div>
               </div>
-              <p className="text-[#d4a017] text-[11px] tracking-[0.2em] uppercase mt-4 text-center lg:text-left">
-                {t.author}
-              </p>
             </div>
           </div>
         ))}
