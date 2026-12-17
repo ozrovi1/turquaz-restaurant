@@ -252,12 +252,13 @@ export const branches: Branch[] = [
     address: "Unit 4 Leisure Park, St Stephen's Place, Trowbridge BA14 8TQ",
     phone: "01225 302870",
     email: "trowbridge@turkuazuk.uk",
-    hours: "",
+    hours: "Mon–Sat 12:00–23:00, Sun 12:00–22:00",
     menuUrl: "/menus/trowbridge.pdf",
     takeawayMenuUrl: "/menus/trowbridge-takeaway.pdf",
     dessertMenuUrl: "/menus/desserts.pdf",
+    /** BA14 8TQ postcode centroid (St Stephen's Place leisure park); no Google Maps profile yet */
+    mapCoords: [51.317978, -2.206818],
     instagramHandle: "turkuazrestaurantuk",
-    comingSoon: true,
   },
 ];
 
