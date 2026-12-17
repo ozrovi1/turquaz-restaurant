@@ -18,6 +18,13 @@ export function ReservationsClient() {
     setSelectedBranch(preselected);
   }, [preselected]);
 
+  // The branch list is long on mobile: after picking one, the shorter next step would
+  // otherwise sit above the viewport and the guest has to scroll back up to find it.
+  const selectBranch = (slug: string | null) => {
+    setSelectedBranch(slug);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const branch = selectedBranch ? getBranchBySlug(selectedBranch) : undefined;
   const partners = branch ? getBookingPartners(branch) : [];
 
@@ -36,26 +43,55 @@ export function ReservationsClient() {
             <p className="text-sm text-[#faf8f5]/50 text-center mb-4">
               Choose your location:
             </p>
-            {bookableBranches.map((b) => (
-              <button
-                key={b.slug}
-                type="button"
-                onClick={() => setSelectedBranch(b.slug)}
-                className="w-full text-left bg-[#0d2a0d] border border-[#166534]/20 rounded-lg p-5 hover:border-[#22c55e]/40 transition-colors group"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="text-[#faf8f5] font-medium group-hover:text-[#22c55e] transition-colors">
-                      {b.name}
-                    </h3>
-                    <p className="text-[#faf8f5]/40 text-xs mt-0.5">{b.area}</p>
+            {bookableBranches.map((b) => {
+              const branchPartners = getBookingPartners(b);
+              // One online partner (e.g. Trowbridge → Dojo): go straight to the booking page.
+              if (branchPartners.length === 1) {
+                const partner = branchPartners[0];
+                return (
+                  <a
+                    key={b.slug}
+                    href={partner.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full text-left bg-[#0d2a0d] border border-[#166534]/20 rounded-lg p-5 hover:border-[#22c55e]/40 transition-colors group"
+                    aria-label={`Book a table at ${b.name} on ${partner.label}`}
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <h3 className="text-[#faf8f5] font-medium group-hover:text-[#22c55e] transition-colors">
+                          {b.name}
+                        </h3>
+                        <p className="text-[#faf8f5]/40 text-xs mt-0.5">{b.area}</p>
+                      </div>
+                      <span className="shrink-0 inline-flex items-center px-4 py-2 rounded-lg bg-[#22c55e] text-[#0a0a0a] font-semibold text-[11px] tracking-[0.15em] uppercase group-hover:bg-[#4ade80] transition-colors">
+                        Book a Table
+                      </span>
+                    </div>
+                  </a>
+                );
+              }
+              return (
+                <button
+                  key={b.slug}
+                  type="button"
+                  onClick={() => selectBranch(b.slug)}
+                  className="w-full text-left bg-[#0d2a0d] border border-[#166534]/20 rounded-lg p-5 hover:border-[#22c55e]/40 transition-colors group"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-[#faf8f5] font-medium group-hover:text-[#22c55e] transition-colors">
+                        {b.name}
+                      </h3>
+                      <p className="text-[#faf8f5]/40 text-xs mt-0.5">{b.area}</p>
+                    </div>
+                    <span className="text-[#166534]/50 group-hover:text-[#22c55e] transition-colors text-lg">
+                      &rarr;
+                    </span>
                   </div>
-                  <span className="text-[#166534]/50 group-hover:text-[#22c55e] transition-colors text-lg">
-                    &rarr;
-                  </span>
-                </div>
-              </button>
-            ))}
+                </button>
+              );
+            })}
             <p className="text-center text-[#faf8f5]/30 text-xs mt-6">
               Or call us directly to book:{" "}
               <a href="tel:01252364141" className="text-[#22c55e]/70 hover:text-[#22c55e]">
@@ -98,7 +134,7 @@ export function ReservationsClient() {
             </p>
             <button
               type="button"
-              onClick={() => setSelectedBranch(null)}
+              onClick={() => selectBranch(null)}
               className="text-[#faf8f5]/50 text-sm hover:text-[#faf8f5] transition-colors underline underline-offset-2"
             >
               Choose another location
@@ -108,7 +144,7 @@ export function ReservationsClient() {
           <BookingForm
             branchSlug={branch.slug}
             branchName={branch.name}
-            onBack={() => setSelectedBranch(null)}
+            onBack={() => selectBranch(null)}
           />
         ) : null}
       </div>
